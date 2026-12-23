@@ -1,0 +1,16 @@
+PromptGlass
+===========
+
+1. Move PromptGlass.exe to a folder where it can stay, such as Documents\PromptGlass.
+2. Install Claude Code and sign in, if you have not already: https://code.claude.com/docs/en/setup
+3. Double-click PromptGlass.exe. If Windows shows "Windows protected your PC",
+   choose Run anyway (on some versions of Windows, More info first).
+   It appears because the app is not code-signed.
+4. Click into the glass card, type a rough prompt and press Enter.
+   Press Enter again to copy the improved prompt, then paste it where you need it.
+   From now on, Ctrl+Alt+P opens the card anywhere.
+
+Right-click the drop icon near the clock to start PromptGlass with Windows or to quit.
+
+To remove it: untick "Start with Windows", choose Quit, then delete the exe
+and the folder %LOCALAPPDATA%\PromptGlass.

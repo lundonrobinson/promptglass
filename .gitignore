@@ -1,0 +1,15 @@
+# Build output
+dist/
+
+# Editors and Windows
+.vs/
+.vscode/
+*.user
+*.suo
+Thumbs.db
+desktop.ini
+
+# Local settings and secrets
+.env
+.env.*
+*.log
