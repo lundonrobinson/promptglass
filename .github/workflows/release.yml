@@ -24,7 +24,7 @@ jobs:
         run: |
           if ("${{ github.ref }}" -like "refs/tags/v*") {
             $version = "${{ github.ref_name }}".Substring(1)
-            if ($version -notmatch '^\\d+\\.\\d+\\.\\d+(?:\\.\\d+)?$') {
+            if ($version -notmatch '^\d+\.\d+\.\d+(?:\.\d+)?$') {
               throw "Release tags must use vMAJOR.MINOR.PATCH (optionally .REVISION), for example v1.0.0."
             }
           } else {
@@ -34,7 +34,7 @@ jobs:
 
       - name: Build application and run automated tests
         shell: pwsh
-        run: .\\build.ps1
+        run: .\build.ps1
 
       - name: Install Inno Setup
         if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
@@ -45,15 +45,15 @@ jobs:
         if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
         shell: pwsh
         run: |
-          $compiler = "${env:ProgramFiles(x86)}\\Inno Setup 6\\ISCC.exe"
+          $compiler = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
           if (-not (Test-Path $compiler)) {
             throw "Inno Setup compiler was not found at $compiler"
           }
-          & $compiler "/DAppVersion=$env:APP_VERSION" ".\\installer\\PromptGlass.iss"
+          & $compiler "/DAppVersion=$env:APP_VERSION" ".\installer\PromptGlass.iss"
           if ($LASTEXITCODE -ne 0) {
             throw "Inno Setup failed with exit code $LASTEXITCODE"
           }
-          if (-not (Test-Path ".\\dist\\PromptGlass-Setup.exe")) {
+          if (-not (Test-Path ".\dist\PromptGlass-Setup.exe")) {
             throw "The installer output was not created"
           }
 
