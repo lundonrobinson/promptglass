@@ -145,10 +145,10 @@ For the portable ZIP, quit PromptGlass and delete the folder where you extracted
 Each [release](../../releases) lists the SHA-256 checksums for its installer and portable ZIP. [Open PowerShell in your Downloads folder](#open-powershell-in-a-folder) and run:
 
 ```powershell
-Get-FileHash .\PromptGlass.zip
+Get-FileHash .\PromptGlass-Setup.exe
 ```
 
-Compare the `Hash` value with the SHA-256 checksum published in the release notes.
+Compare the `Hash` value with the `PromptGlass-Setup.exe` entry in the `SHA256SUMS.txt` file attached to that release.
 
 ### Open PowerShell in a folder
 
