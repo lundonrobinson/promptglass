@@ -7,7 +7,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Windows-11%20%7C%2010-4A7BFF" alt="Windows 11 and 10">
+  <img src="https://img.shields.io/badge/Windows-11-4A7BFF" alt="Windows 11 and 10">
   <img src="https://img.shields.io/badge/needs-Claude%20Code-6A48EC" alt="Needs Claude Code">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-1FA9C9" alt="MIT license"></a>
 </p>
@@ -63,15 +63,12 @@ If something goes wrong here, see the [Claude Code setup guide](https://code.cla
 
 ### Step 2: Install PromptGlass
 
-1. **[Download PromptGlass.zip](../../releases/latest/download/PromptGlass.zip).** If your browser says that the file is not commonly downloaded, choose **Keep**.
-2. Open your Downloads folder, right-click `PromptGlass.zip` and choose **Extract All**. Pick a folder where it can stay, such as `Documents\PromptGlass`, and choose **Extract**.
-3. Open that folder and double-click **PromptGlass.exe**.
-4. Windows may show a blue window that says **Windows protected your PC**. It appears because the app is new and not code-signed. If you trust the download, choose **Run anyway**. Some versions of Windows show that button only after you choose **More info**. You can [check the download](#check-the-download) first.
+1. **[Download the PromptGlass installer](../../releases/latest/download/PromptGlass-Setup.exe).**
+2. Open `PromptGlass-Setup.exe` and follow the installation steps. Installation is per-user and does not require administrator access.
+3. Launch PromptGlass from the Start menu. The glass card opens at your mouse. Click into it, type a rough prompt and press Enter to try it. From now on, **Ctrl+Alt+P** opens it ready to type.
+4. To have it ready every day, right-click the drop icon near the clock and choose **Start with Windows**. If you do not see the icon, click the **^** arrow next to the clock.
 
-   <img src="docs/images/windows-warning.png" width="360" alt="The Windows protected your PC window, with Run anyway and Don't run">
-
-5. The glass card opens at your mouse. Click into it, type a rough prompt and press Enter to try it. From now on, **Ctrl+Alt+P** opens it ready to type.
-6. To have it ready every day, right-click the drop icon near the clock and choose **Start with Windows**. If you do not see the icon, click the **^** arrow next to the clock.
+Prefer a portable copy? Download [PromptGlass.zip](../../releases/latest/download/PromptGlass.zip), extract it to a folder and run `PromptGlass.exe`. The portable version does not create Start menu shortcuts or include an uninstaller.
 
 <p align="center"><img src="docs/images/tray-menu.png" width="363" alt="The menu of the drop icon: Open, Start with Windows, Quit"></p>
 
@@ -145,13 +142,13 @@ For the portable ZIP, quit PromptGlass and delete the folder where you extracted
 
 ## Check the download
 
-Each [release](../../releases) lists the SHA-256 code of its zip file. [Open PowerShell in your Downloads folder](#open-powershell-in-a-folder) and run:
+Each [release](../../releases) lists the SHA-256 checksums for its installer and portable ZIP. [Open PowerShell in your Downloads folder](#open-powershell-in-a-folder) and run:
 
 ```powershell
 Get-FileHash .\PromptGlass.zip
 ```
 
-The two codes must match.
+Compare the `Hash` value with the SHA-256 checksum published in the release notes.
 
 ### Open PowerShell in a folder
 
