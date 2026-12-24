@@ -24,7 +24,7 @@ jobs:
         run: |
           if ("${{ github.ref }}" -like "refs/tags/v*") {
             $version = "${{ github.ref_name }}".Substring(1)
-            if ($version -notmatch '^\d+\.\d+\.\d+(?:\.\d+)?$') {
+            if ($version -notmatch '^\d+\.\d+\.\d+$') {
               throw "Release tags must use vMAJOR.MINOR.PATCH (optionally .REVISION), for example v1.0.0."
             }
           } else {
