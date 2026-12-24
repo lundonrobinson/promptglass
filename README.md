@@ -1,7 +1,7 @@
 <p align="center"><img src="docs/images/banner.png" alt="PromptGlass: a glass card on the desktop turns the rough prompt 'make me a website for my dog walking business' into a detailed one"></p>
 
 <p align="center">
-  <a href="../../releases/latest/download/PromptGlass.zip"><b>Download for Windows</b></a>
+  <a href="../../releases/latest/download/PromptGlass-Setup.exe"><b>Download for Windows</b></a>
   &nbsp;·&nbsp; <a href="#install">Install guide</a>
   &nbsp;·&nbsp; <a href="#common-problems">Help</a>
 </p>
@@ -25,7 +25,7 @@ Better prompts get better answers, but writing them out every time is slow. This
 - **Real glass.** The card bends and blurs whatever is behind it, live, and the text stays readable on any background.
 - **Light.** About 22 MB of memory while it waits, measured on a Windows 11 PC.
 - **Uses the Claude Code you already have.** No API key to paste in and no extra account.
-- **Small and open.** One 90 KB program with no installer. You can read all of the code and build it yourself in seconds.
+- **Small and open.** A lightweight Windows app, with its source code available under the MIT licence. You can build it yourself with the included PowerShell script.
 
 <p align="center"><img src="docs/images/on-a-white-page.png" width="640" alt="The card over a white page, still easy to read"></p>
 
@@ -33,7 +33,7 @@ Better prompts get better answers, but writing them out every time is slow. This
 
 ### What you need
 
-- A 64-bit PC with **Windows 11**. Windows 10 version 2004 or later should work too, but has not been tested.
+- A 64-bit PC running **Windows 11 version 22H2 (build 22621) or later** for the installer. The portable ZIP may work on other supported Windows versions, but those configurations are not covered by the Store installer.
 - **Smart App Control turned off.** Many PCs have it off already. To check, search the Start menu for `Smart App Control`. While it is on, Windows blocks every unsigned app that it does not know, including this one.
 - **[Claude Code](https://code.claude.com/docs/en/overview)**, signed in. It needs a paid Claude plan (Pro, Max, Ultra, Team or Enterprise) or a Claude Console account. The free plan does not include it.
 
@@ -123,16 +123,18 @@ Still stuck? [Open an issue](../../issues) and say what you did and what you saw
 
 ## Update
 
-Right-click the drop icon and choose **Quit**. Download the new zip, extract it to the same folder and replace the old file, then start it again.
+Download and run the latest [PromptGlass installer](../../releases/latest/download/PromptGlass-Setup.exe). It updates the installed application in place. Close PromptGlass first if it is running.
+
+If you use the portable ZIP, quit PromptGlass, download the new ZIP, extract it to the same folder and replace the old files.
 
 ## Uninstall
 
-1. Right-click the drop icon near the clock. If **Start with Windows** is ticked, click it to turn it off. If you moved the app after you turned it on, click it twice: once to turn it on for the new place, and once to turn it off.
-2. Right-click the icon again and choose **Quit**.
-3. Delete the folder that you extracted.
-4. Press Windows+R, paste `%LOCALAPPDATA%` and press Enter. Delete the `PromptGlass` folder there.
+1. Close PromptGlass from its tray icon by choosing **Quit**.
+2. Open **Settings → Apps → Installed apps**, find **PromptGlass**, and select **Uninstall**.
 
-Nothing else is left behind. Claude Code stays installed.
+The uninstaller removes the application and its optional Windows startup entry. Claude Code stays installed.
+
+For the portable ZIP, quit PromptGlass and delete the folder where you extracted it. You can also delete `%LOCALAPPDATA%\\PromptGlass` to remove its local instruction copy.
 
 ## Privacy
 
@@ -163,7 +165,7 @@ You need nothing but Windows: the build uses the C# compiler that comes with .NE
 powershell -ExecutionPolicy Bypass -File .\build.ps1
 ```
 
-This compiles the app, runs the tests and puts `PromptGlass.exe` and `PromptGlass.zip` in `dist`. The tests use a stand-in for Claude Code, so they cost nothing. Quit a running copy from that folder first.
+This compiles the app, runs the automated test suite and puts `PromptGlass.exe` and `PromptGlass.zip` in `dist`. The tests use a stand-in for Claude Code and do not make API calls. Quit a running copy from that folder first.
 
 | File | What it does |
 | --- | --- |
