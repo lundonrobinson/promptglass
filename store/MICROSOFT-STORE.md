@@ -45,7 +45,7 @@ The installer URL submitted to Partner Center must remain stable for the submiss
 ## Important product requirements to verify before submission
 
 - PromptGlass requires a separately installed and authenticated Claude Code CLI. The installer intentionally does not bundle it or download it.
-- The app currently targets .NET Framework 4.8.1. Verify the supported Windows versions and runtime prerequisite against the actual Store device-family selection before submitting.
+- The Store installer is limited to Windows 11 version 22H2 (build 22621) or later because .NET Framework 4.8.1 is included in those Windows versions. The portable ZIP retains its existing support policy; this installer intentionally avoids silently downloading or installing a framework prerequisite.
 - Test installation, first launch, global hotkey, tray menu, Claude discovery/launch, clipboard copy, startup opt-in, upgrade over an existing installation, uninstall while the app is closed, and uninstall after startup has been enabled.
 - Verify that uninstall removes the startup entry and that no stale shortcut or broken startup registration remains.
 - Run the Windows App Certification Kit and follow the current Partner Center certification requirements.
