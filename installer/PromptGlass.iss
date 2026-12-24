@@ -48,6 +48,10 @@ Source: "..\LICENSE"; DestDir: "{app}"; Flags: ignoreversion
 Name: "{group}\PromptGlass"; Filename: "{app}\PromptGlass.exe"; WorkingDir: "{app}"
 Name: "{autodesktop}\PromptGlass"; Filename: "{app}\PromptGlass.exe"; WorkingDir: "{app}"; Tasks: desktopicon
 
+[UninstallDelete]
+Type: files; Name: "{localappdata}\PromptGlass\improve.md"
+Type: dirifempty; Name: "{localappdata}\PromptGlass"
+
 [Code]
 procedure CurUninstallStepChanged(CurUninstallStep: TUninstallStep);
 begin
