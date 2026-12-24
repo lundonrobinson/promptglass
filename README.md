@@ -7,7 +7,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Windows-11-4A7BFF" alt="Windows 11 and 10">
+  <img src="https://img.shields.io/badge/Windows-11-4A7BFF" alt="Windows 11">
   <img src="https://img.shields.io/badge/needs-Claude%20Code-6A48EC" alt="Needs Claude Code">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-1FA9C9" alt="MIT license"></a>
 </p>
@@ -142,7 +142,7 @@ For the portable ZIP, quit PromptGlass and delete the folder where you extracted
 
 ## Check the download
 
-Each [release](../../releases) lists the SHA-256 checksums for its installer and portable ZIP. [Open PowerShell in your Downloads folder](#open-powershell-in-a-folder) and run:
+Each [release](../../releases) includes a `SHA256SUMS.txt` file with checksums for the installer and portable ZIP. [Open PowerShell in your Downloads folder](#open-powershell-in-a-folder) and run:
 
 ```powershell
 Get-FileHash .\PromptGlass-Setup.exe
