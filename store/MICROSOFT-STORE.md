@@ -29,7 +29,7 @@ Install Inno Setup 6, then compile the installer:
 & "$env:ProgramFiles(x86)\Inno Setup 6\ISCC.exe" /DAppVersion=1.0.0 .\installer\PromptGlass.iss
 ```
 
-The output is dist\PromptGlass-Setup.exe. The GitHub Actions workflow .github/workflows/release.yml performs these steps on Windows and attaches both the installer and portable ZIP to tagged GitHub releases.
+The output is dist\PromptGlass-Setup.exe. The installer supports silent installation with /VERYSILENT /SUPPRESSMSGBOXES /NORESTART /SP- and silent removal with the generated unins000.exe /VERYSILENT /SUPPRESSMSGBOXES /NORESTART /SP-. Confirm the exact command lines in Partner Center's current EXE-installer submission flow. The GitHub Actions workflow .github/workflows/release.yml performs these steps on Windows and attaches both the installer and portable ZIP to tagged GitHub releases.
 
 ## Microsoft Partner Center steps
 
