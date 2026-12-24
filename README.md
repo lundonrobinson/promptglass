@@ -111,7 +111,7 @@ PromptGlass works without any setup, and has no settings window.
 | "unknown option" | Your Claude Code is too old. Open PowerShell, type `claude update` and press Enter. |
 | "Claude could not be reached" | Check your internet connection, VPN or firewall. |
 | Smart App Control blocks the app | It has no exceptions for single apps, so PromptGlass cannot run while it is on. |
-| The card is missing from screenshots and screen sharing | This is on purpose, or the glass would film itself. To take a screenshot, quit PromptGlass, [open PowerShell in its folder](#open-powershell-in-a-folder) and run `$env:PROMPTGLASS_SHOT=1; .\PromptGlass.exe`. The glass is a still picture in this mode, so quit and start the app normally afterwards. |
+| The card is missing from screenshots and screen sharing | This is intentional. PromptGlass hides its window from screen capture so that it does not capture itself. |
 | It no longer starts with Windows after you moved it | Start it from the new place and choose **Start with Windows** again. |
 | **Start with Windows** is ticked, but it does not start | Press Ctrl+Shift+Esc to open Task Manager, choose **Startup apps** and enable PromptGlass. |
 | AltGr+P no longer types its character | Windows treats AltGr as Ctrl+Alt, so the shortcut takes it over. Change the shortcut, or quit PromptGlass when you need the character. |
